@@ -2,16 +2,16 @@ package starter.stepdefinitions;
 
 import io.cucumber.java.en.*;
 import net.serenitybdd.screenplay.Actor;
-import net.serenitybdd.screenplay.actions.Click;
-import net.serenitybdd.screenplay.actions.Enter;
-import net.serenitybdd.screenplay.actions.Open;
-import net.serenitybdd.screenplay.actions.SelectFromOptions;
+import net.serenitybdd.screenplay.actions.*;
 import net.serenitybdd.screenplay.questions.SelectOptions;
+import net.serenitybdd.screenplay.targets.Target;
+
+import java.net.URISyntaxException;
 
 public class registrarStepDefinition {
 
     @Given("{actor} esta en la pagina de inicio de sesion")
-    public void Pagina_Inicio_Sesion(Actor actor) {
+    public void Pagina_Inicio_Sesion(Actor actor) throws URISyntaxException {
         actor.attemptsTo(
                 Open.url("http://127.0.0.1:5500/register.html"),
                 Enter.theValue("carlos").into("//input[@id='name']"),
@@ -21,6 +21,7 @@ public class registrarStepDefinition {
                 Click.on("//input[@id='sex-f']"),
                 Enter.theValue("uno@yopmail.com").into("//input[@id='email']"),
                 Click.on("//input[@id='tuesday']"),
+               Upload.theClasspathResource("image/logo5.jpg").to(Target.the("picture").locatedBy("//input[@id='picture']")),
                 Click.on("//button[@id='save-btn']")
 
                 );
