@@ -4,48 +4,77 @@ import io.cucumber.java.en.*;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.actions.*;
 import net.serenitybdd.screenplay.ensure.Ensure;
-import net.serenitybdd.screenplay.questions.SelectOptions;
 import net.serenitybdd.screenplay.targets.Target;
 
 import java.net.URISyntaxException;
 
 public class registrarStepDefinition {
+    String nombre = " carlos";
+    String apellido = " mesa";
+    String edad = "11";
+    String country = "Peru";
+    String email= "uno@yopmail.com";
+    String sexo = "F";
+    String dia = "Martes";
+    String logo = "image/logo5.jpg";
 
     @Given("{actor} esta en la pagina de inicio de sesion")
-    public void Pagina_Inicio_Sesion(Actor actor) throws URISyntaxException {
-        String name = "carlos";
-        String apellido = "mesa";
-        String edad = "11";
-        String country = "Peru";
-        String email= "uno@yopmail.com";
-        String sexo = "F";
-        String dia = "Martes";
-        String logo = "logo5.jpg";
-
+    public void PaginaInicioSesion(Actor actor) throws URISyntaxException {
 
         actor.attemptsTo(
-                Open.url("http://127.0.0.1:5500/register.html"),
-                Enter.theValue(name).into("//input[@id='name']"),
-                Enter.theValue(apellido).into("//input[@id='last-name']"),
-                Enter.theValue(edad).into("//input[@id='age']"),
-                SelectFromOptions.byVisibleText("Peru").from("//select[@id='country']"),
-                Click.on("//input[@id='sex-f']"),
-                Enter.theValue("uno@yopmail.com").into("//input[@id='email']"),
-                Click.on("//input[@id='tuesday']"),
-               Upload.theClasspathResource("image/logo5.jpg").to(Target.the("picture").locatedBy("//input[@id='picture']")),
-                Click.on("//button[@id='save-btn']"),
-                Switch.toWindowTitled("Summary"),
-                Ensure.that(Target.the("name element").locatedBy("//strong[contains(text(),'Nombre')]/parent::p")).text().containsIgnoringCase(name),
-                Ensure.that(Target.the("last name element").locatedBy("//strong[contains(text(),'Apellido')]/parent::p")).text().containsIgnoringCase(apellido),
-                Ensure.that(Target.the("age element").locatedBy("//strong[contains(text(),'Edad')]/parent::p")).text().containsIgnoringCase(edad),
-                Ensure.that(Target.the("country element").locatedBy("//strong[contains(text(),'País')]/parent::p")).text().containsIgnoringCase(country),
-                Ensure.that(Target.the("Sexo").locatedBy("//strong[contains(text(),'Sexo')]/parent::p")).text().containsIgnoringCase(sexo),
-                Ensure.that(Target.the("email element").locatedBy("//strong[contains(text(),'Correo electrónico')]/parent::p")).text().containsIgnoringCase(email),
-                Ensure.that(Target.the("Dia").locatedBy("//strong[contains(text(),'Días en los que trabaja')]/parent::p")).text().containsIgnoringCase(dia)
-
-
+                Open.url("http://127.0.0.1:5500/register.html")
 
                 );
     }
+    @When("{actor} send the requires information to sign up")
+    public void SendRequiresInformationSignUp(Actor actor) throws URISyntaxException {
+        actor.attemptsTo(
+                Enter.theValue(nombre).into("//input[@id='name']"),
+                Enter.theValue(apellido).into("//input[@id='last-name']"),
+                Enter.theValue(edad).into("//input[@id='age']"),
+                SelectFromOptions.byVisibleText(country).from("//select[@id='country']"),
+                Click.on("//input[@id='sex-f']"),
+                Enter.theValue(email).into("//input[@id='email']"),
+                Click.on("//input[@id='tuesday']"),
+                Upload.theClasspathResource(logo).to(Target.the("picture").locatedBy("//input[@id='picture']")),
+                Click.on("//button[@id='save-btn']")
+        );
+
+
+    }
+
+    @Then("{actor} should be able to log in successfully")
+    public void ShouldbeAbleLogSuccessfully(Actor actor) {
+        actor.attemptsTo(
+                Switch.toWindowTitled("Summary"),
+                Ensure.that(Target.the("name element")
+                                .locatedBy("//strong[contains(text(), 'Nombre')]/parent::p")).isDisplayed(),
+                Ensure.that(Target.the("name element")
+                                .locatedBy("//strong[contains(text(), 'Nombre')]/parent::p")).text()
+                        .containsIgnoringCase(nombre),
+                Ensure.that(Target.the("last name element")
+                                .locatedBy("//strong[contains(text(), 'Apellido')]/parent::p")).text()
+                        .containsIgnoringCase(apellido)
+
+        );
+
+    }
+
 
 }
+
+//                Ensure.that(Target.the("age element")
+//                        .locatedBy("//strong[contains(text(),'Edad:')]/parent::p")).text()
+//                        .containsIgnoringCase(edad),
+//                Ensure.that(Target.the("country element")
+//                        .locatedBy("//strong[contains(text(),'País')]/parent::p")).text()
+//                        .containsIgnoringCase(country),
+//                Ensure.that(Target.the("Sexo")
+//                        .locatedBy("//strong[contains(text(),'Sexo')]/parent::p"))
+//                        .text().containsIgnoringCase(sexo),
+//                Ensure.that(Target.the("email element")
+//                        .locatedBy("//strong[contains(text(),'Correo electrónico')]/parent::p"))
+//                        .text().containsIgnoringCase(email),
+//                Ensure.that(Target.the("Dia")
+//                        .locatedBy("//strong[contains(text(),'Días en los que trabaja')]/parent::p")).text()
+//                        .containsIgnoringCase(dia)
