@@ -26,6 +26,17 @@ public class registrarStepDefinition {
 
                 );
     }
+    @When("{actor} send the requires not all information to sign up")
+    public void RequiresNotAllInformationSignUp(Actor actor) {
+        actor.attemptsTo(
+                Enter.theValue(nombre).into("//input[@id='name']"),
+                Enter.theValue(apellido).into("//input[@id='last-name']"),
+                Enter.theValue(edad).into("//input[@id='age']"),
+                Click.on("//button[@id='save-btn']")
+        );
+
+
+    }
     @When("{actor} send the requires information to sign up")
     public void SendRequiresInformationSignUp(Actor actor) throws URISyntaxException {
         actor.attemptsTo(
@@ -41,6 +52,15 @@ public class registrarStepDefinition {
         );
 
 
+    }
+    @Then("{actor} should be able to log in unsuccessfully")
+    public void should_be_able_to_log_in_unsuccessfully(Actor actor) {
+        actor.attemptsTo(
+                Ensure.that(Target.the("alert message")
+                                .locatedBy("//div[@role='alert']")).isDisplayed(),
+                Ensure.that(Target.the("alert message")
+                                .locatedBy("//div[@role='alert']")).text().contains("Por favor diligencie todos los campos")
+        );
     }
 
     @Then("{actor} should be able to log in successfully")
