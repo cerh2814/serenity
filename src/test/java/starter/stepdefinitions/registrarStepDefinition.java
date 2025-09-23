@@ -49,6 +49,7 @@ public class registrarStepDefinition {
                 Click.on("//input[@id='tuesday']"),
                 Upload.theClasspathResource(logo).to(Target.the("picture").locatedBy("//input[@id='picture']")),
                 Click.on("//button[@id='save-btn']")
+
         );
 
 
@@ -74,7 +75,22 @@ public class registrarStepDefinition {
                         .containsIgnoringCase(nombre),
                 Ensure.that(Target.the("last name element")
                                 .locatedBy("//strong[contains(text(), 'Apellido')]/parent::p")).text()
-                        .containsIgnoringCase(apellido)
+                        .containsIgnoringCase(apellido),
+                Ensure.that(Target.the("age element")
+                                .locatedBy("//strong[contains(text(),'Edad:')]/parent::p")).text()
+                        .containsIgnoringCase(edad),
+                Ensure.that(Target.the("country element")
+                                .locatedBy("//strong[contains(text(),'País')]/parent::p")).text()
+                        .containsIgnoringCase(country),
+                Ensure.that(Target.the("Sexo")
+                                .locatedBy("//strong[contains(text(),'Sexo')]/parent::p"))
+                        .text().containsIgnoringCase(sexo),
+                Ensure.that(Target.the("email element")
+                                .locatedBy("//strong[contains(text(),'Correo electrónico')]/parent::p"))
+                        .text().containsIgnoringCase(email),
+                Ensure.that(Target.the("Dia")
+                                .locatedBy("//strong[contains(text(),'Días en los que trabaja')]/parent::p")).text()
+                        .containsIgnoringCase(dia)
 
         );
 
@@ -83,18 +99,3 @@ public class registrarStepDefinition {
 
 }
 
-//                Ensure.that(Target.the("age element")
-//                        .locatedBy("//strong[contains(text(),'Edad:')]/parent::p")).text()
-//                        .containsIgnoringCase(edad),
-//                Ensure.that(Target.the("country element")
-//                        .locatedBy("//strong[contains(text(),'País')]/parent::p")).text()
-//                        .containsIgnoringCase(country),
-//                Ensure.that(Target.the("Sexo")
-//                        .locatedBy("//strong[contains(text(),'Sexo')]/parent::p"))
-//                        .text().containsIgnoringCase(sexo),
-//                Ensure.that(Target.the("email element")
-//                        .locatedBy("//strong[contains(text(),'Correo electrónico')]/parent::p"))
-//                        .text().containsIgnoringCase(email),
-//                Ensure.that(Target.the("Dia")
-//                        .locatedBy("//strong[contains(text(),'Días en los que trabaja')]/parent::p")).text()
-//                        .containsIgnoringCase(dia)
