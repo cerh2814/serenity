@@ -9,6 +9,7 @@ import starter.task.registration.CheckNewAccount;
 import starter.task.registration.registerNotRegister;
 import starter.task.registration.registerUnsucces;
 import starter.task.registration.registerUser;
+import starter.ui.Registration.RegisterPage;
 import starter.ui.Registration.SummeryPage;
 
 import java.net.URISyntaxException;
@@ -28,7 +29,7 @@ public class registrarStepDefinition {
     public void PaginaInicioSesion(Actor actor) throws URISyntaxException {
 
         actor.attemptsTo(
-                Open.url("http://127.0.0.1:5500/register.html")
+                Open.browserOn(new RegisterPage())
 
                 );
     }
